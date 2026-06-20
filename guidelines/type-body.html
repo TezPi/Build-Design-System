@@ -1,0 +1,32 @@
+<!-- @dsCard group="Type" viewport="700x230" name="Body, UI & weights" subtitle="Geist · 16px base · line-height 1.5 · 300–800" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body{margin:0;padding:24px;background:var(--surface-base);color:var(--text-body)}
+  .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+  .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:0 0 8px}
+  .lead{font-size:var(--text-lg);color:var(--text-heading);margin:0 0 8px}
+  .base{font-size:var(--text-base);line-height:1.5;margin:0 0 8px;max-width:46ch}
+  .sm{font-size:var(--text-sm);color:var(--text-muted);margin:0}
+  .w{font-size:18px;margin:0 0 6px;color:var(--text-heading)}
+</style></head>
+<body>
+<div class="cols">
+  <div>
+    <p class="lbl">Body &amp; reading</p>
+    <p class="lead">Lead — 18px. Set the tone in one warm sentence.</p>
+    <p class="base">Base body is 16px with a unitless 1.5 line-height for comfortable reading. Copy stays plain-spoken and direct.</p>
+    <p class="sm">Small — 14px for dense UI. 12px is the hard floor.</p>
+  </div>
+  <div>
+    <p class="lbl">Weights</p>
+    <p class="w" style="font-weight:300">300 · Light</p>
+    <p class="w" style="font-weight:400">400 · Regular</p>
+    <p class="w" style="font-weight:500">500 · Medium</p>
+    <p class="w" style="font-weight:600">600 · Semibold</p>
+    <p class="w" style="font-weight:700">700 · Bold</p>
+    <p class="w" style="font-weight:800">800 · Heavy</p>
+  </div>
+</div>
+</body></html>

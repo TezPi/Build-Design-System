@@ -1,0 +1,32 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Semantic surfaces & text" subtitle="Light/dark-aware roles: surface, border, text" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body{margin:0;padding:20px;background:var(--surface-page);font-family:var(--font-sans)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:16px}
+  .row{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+  .row:last-child{margin:0}
+  .dot{width:22px;height:22px;border-radius:6px;border:1px solid var(--border-default);flex:none}
+  .k{font-family:var(--font-mono);font-size:12px;color:var(--text-muted)}
+  .heading{color:var(--text-heading);font-weight:700}
+  .body{color:var(--text-body)}
+  .muted{color:var(--text-muted)}
+</style></head>
+<body>
+<div class="grid">
+  <div class="card">
+    <div class="row"><span class="dot" style="background:var(--surface-page)"></span><span class="k">surface-page (50)</span></div>
+    <div class="row"><span class="dot" style="background:var(--surface-card)"></span><span class="k">surface-card (100)</span></div>
+    <div class="row"><span class="dot" style="background:var(--surface-base)"></span><span class="k">surface-base (white)</span></div>
+    <div class="row"><span class="dot" style="background:var(--border-subtle)"></span><span class="k">border-subtle (200)</span></div>
+  </div>
+  <div class="card">
+    <p class="heading" style="margin:0 0 6px;font-size:18px">text-heading (900)</p>
+    <p class="body" style="margin:0 0 6px">text-body (800) — the default reading color.</p>
+    <p class="muted" style="margin:0">text-muted (600) — captions &amp; secondary.</p>
+    <p style="margin:10px 0 0;color:var(--text-link)">text-link (700)</p>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,86 @@
+<!-- @dsCard group="Components" viewport="700x520" name="Core — Buttons, Inputs, Card, Badge, Switch" subtitle="Primitives with intents, sizes & states" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface-page); }
+  .grid { display: flex; flex-direction: column; gap: 22px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tracking-caps);
+             text-transform: uppercase; color: var(--text-muted); margin: 0 0 10px; }
+  .block + .block { border-top: 1px solid var(--border-subtle); padding-top: 18px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const { Button, Input, Card, Badge, Switch } = window.TezPiDesignSystem_05acc0;
+  const Plus = () => <span style={{fontWeight:700, fontSize:'1.1em', lineHeight:1}}>+</span>;
+  function Demo() {
+    return (
+      <div className="grid">
+        <div className="block">
+          <p className="eyebrow">Button · variants</p>
+          <div className="row">
+            <Button variant="primary">Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="danger">Danger</Button>
+            <Button variant="primary" iconLeft={<Plus/>}>With icon</Button>
+          </div>
+        </div>
+        <div className="block">
+          <p className="eyebrow">Button · sizes &amp; states</p>
+          <div className="row">
+            <Button size="sm">Small</Button>
+            <Button size="md">Medium</Button>
+            <Button size="lg">Large CTA</Button>
+            <Button disabled>Disabled</Button>
+          </div>
+        </div>
+        <div className="block">
+          <p className="eyebrow">Input</p>
+          <div className="row" style={{alignItems:'flex-start'}}>
+            <div style={{width:220}}><Input label="Email" type="email" placeholder="you@example.com" helperText="We never share it." /></div>
+            <div style={{width:220}}><Input label="Workspace" invalid errorText="That name is taken." defaultValue="acme" /></div>
+          </div>
+        </div>
+        <div className="block">
+          <p className="eyebrow">Badge &amp; Switch</p>
+          <div className="row">
+            <Badge intent="brand">New</Badge>
+            <Badge intent="success" dot>Active</Badge>
+            <Badge intent="warning">Pending</Badge>
+            <Badge intent="danger" tone="solid">Failed</Badge>
+            <Badge intent="neutral">Draft</Badge>
+            <span style={{width:24}} />
+            <Switch defaultChecked label="Notifications" />
+          </div>
+        </div>
+        <div className="block">
+          <p className="eyebrow">Card</p>
+          <div style={{maxWidth:340}}>
+            <Card elevation="sm">
+              <Card.Title>Usage this month</Card.Title>
+              <Card.Body>24 designs shipped across 3 projects.</Card.Body>
+              <Card.Footer>
+                <Button size="sm">View report</Button>
+                <Button size="sm" variant="ghost">Dismiss</Button>
+              </Card.Footer>
+            </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!-- @dsCard group="Spacing" viewport="700x300" name="12-column grid" subtitle="repeat(12, 1fr) · 24px gutter · breakpoints sm→2xl" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body{margin:0;padding:24px;background:var(--surface-base);font-family:var(--font-sans)}
+  .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:0 0 8px}
+  .cols .cell{background:var(--brand-subtle);border:1px solid var(--primary-300);border-radius:var(--radius-sm);
+    height:36px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);
+    font-size:11px;color:var(--brand-subtle-fg)}
+  .spans{margin-top:16px}
+  .spans .cell{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-sm);
+    height:32px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)}
+  .bps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .bp{font-family:var(--font-mono);font-size:11px;color:var(--text-body);background:var(--surface-card);
+    border:1px solid var(--border-subtle);border-radius:var(--radius-full);padding:4px 10px}
+</style></head>
+<body>
+  <p class="lbl">12 columns · gap var(--grid-gutter)</p>
+  <div class="ds-grid cols" id="c12"></div>
+
+  <div class="spans">
+    <p class="lbl">Example spans</p>
+    <div class="ds-grid" style="margin-bottom:8px">
+      <div class="cell" style="grid-column:span 6">span 6</div>
+      <div class="cell" style="grid-column:span 6">span 6</div>
+    </div>
+    <div class="ds-grid" style="margin-bottom:8px">
+      <div class="cell" style="grid-column:span 4">span 4</div>
+      <div class="cell" style="grid-column:span 4">span 4</div>
+      <div class="cell" style="grid-column:span 4">span 4</div>
+    </div>
+    <div class="ds-grid">
+      <div class="cell" style="grid-column:span 8">span 8</div>
+      <div class="cell" style="grid-column:span 4">span 4</div>
+    </div>
+  </div>
+
+  <div class="bps">
+    <span class="bp">sm 640</span><span class="bp">md 768</span><span class="bp">lg 1024</span>
+    <span class="bp">xl 1280</span><span class="bp">2xl 1536</span>
+  </div>
+<script>
+  document.getElementById('c12').innerHTML =
+    Array.from({length:12},(_,i)=>`<div class="cell">${i+1}</div>`).join('');
+</script>
+</body></html>

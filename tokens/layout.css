@@ -1,0 +1,69 @@
+/* ============================================================
+   LAYOUT — 12-column grid & container
+   Opt-in utilities built on the grid tokens. Prefixed `ds-` to
+   avoid colliding with consumer class names. Spacing comes only
+   from tokens; columns use minmax(0,1fr) so content can shrink.
+   ============================================================ */
+
+.ds-container {
+  width: 100%;
+  max-width: var(--container-max);   /* 1280px */
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+.ds-container--narrow { max-width: 768px; }
+.ds-container--wide   { max-width: 1536px; }
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); /* 12 */
+  gap: var(--grid-gutter);           /* 24px */
+}
+.ds-grid--tight { gap: var(--space-4); }
+.ds-grid--loose { gap: var(--space-8); }
+
+/* Column spans (mobile-first base) */
+.ds-col-1  { grid-column: span 1; }
+.ds-col-2  { grid-column: span 2; }
+.ds-col-3  { grid-column: span 3; }
+.ds-col-4  { grid-column: span 4; }
+.ds-col-5  { grid-column: span 5; }
+.ds-col-6  { grid-column: span 6; }
+.ds-col-7  { grid-column: span 7; }
+.ds-col-8  { grid-column: span 8; }
+.ds-col-9  { grid-column: span 9; }
+.ds-col-10 { grid-column: span 10; }
+.ds-col-11 { grid-column: span 11; }
+.ds-col-12 { grid-column: span 12; }
+.ds-col-full { grid-column: 1 / -1; }
+
+/* On small screens, stack everything to full width by default.
+   Use the breakpoint-scoped helpers below to opt back into columns. */
+@media (max-width: 639px) {
+  .ds-grid > [class*="ds-col-"] { grid-column: 1 / -1; }
+}
+
+/* sm ≥ 640px */
+@media (min-width: 640px) {
+  .ds-col-sm-3  { grid-column: span 3; }
+  .ds-col-sm-4  { grid-column: span 4; }
+  .ds-col-sm-6  { grid-column: span 6; }
+  .ds-col-sm-12 { grid-column: span 12; }
+}
+/* md ≥ 768px */
+@media (min-width: 768px) {
+  .ds-col-md-3  { grid-column: span 3; }
+  .ds-col-md-4  { grid-column: span 4; }
+  .ds-col-md-6  { grid-column: span 6; }
+  .ds-col-md-8  { grid-column: span 8; }
+  .ds-col-md-12 { grid-column: span 12; }
+}
+/* lg ≥ 1024px */
+@media (min-width: 1024px) {
+  .ds-col-lg-3  { grid-column: span 3; }
+  .ds-col-lg-4  { grid-column: span 4; }
+  .ds-col-lg-6  { grid-column: span 6; }
+  .ds-col-lg-8  { grid-column: span 8; }
+  .ds-col-lg-9  { grid-column: span 9; }
+  .ds-col-lg-12 { grid-column: span 12; }
+}

@@ -1,0 +1,65 @@
+/* ============================================================
+   TYPOGRAPHY TOKENS
+   Base body = 16px (1rem). Minimum rendered size = 12px.
+   Heading scale = Perfect Fourth (1.333 multiplier).
+   Headings use clamp() for fluid scaling between mobile→desktop.
+   Body line-height = 1.5 (unitless).
+   ============================================================ */
+
+:root {
+  /* ---------- Families ---------- */
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system,
+               'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo,
+               'Roboto Mono', monospace;
+  --font-display: var(--font-sans);
+  --font-body:    var(--font-sans);
+
+  /* ---------- Scale reference ---------- */
+  --type-ratio: 1.333; /* @kind other */
+
+  /* ---------- Static sizes (UI text) ---------- */
+  --text-xs:   0.75rem;   /* 12px — captions, legal, the floor      */
+  --text-sm:   0.875rem;  /* 14px — dense UI, table cells, labels   */
+  --text-base: 1rem;      /* 16px — body default                    */
+  --text-lg:   1.125rem;  /* 18px — lead paragraph                  */
+  --text-xl:   1.333rem;  /* ~21px — step +1, large body / H6       */
+
+  /* ---------- Fluid heading scale (Perfect Fourth, clamped) ----------
+     max values follow 1.333^n from 1rem:
+       H6 1.333  H5 1.777  H4 2.369  H3 3.157  H2 4.209  H1 5.610     */
+  --text-h6: clamp(1.125rem, 1.06rem + 0.31vw, 1.333rem); /* @kind spacing */
+  --text-h5: clamp(1.333rem, 1.20rem + 0.66vw, 1.777rem); /* @kind spacing */
+  --text-h4: clamp(1.602rem, 1.35rem + 1.13vw, 2.369rem); /* @kind spacing */
+  --text-h3: clamp(1.953rem, 1.55rem + 1.95vw, 3.157rem); /* @kind spacing */
+  --text-h2: clamp(2.383rem, 1.70rem + 3.31vw, 4.209rem); /* @kind spacing */
+  --text-h1: clamp(2.880rem, 1.78rem + 5.50vw, 5.610rem); /* @kind spacing */
+
+  /* ---------- Display (oversized hero) ---------- */
+  --text-display: clamp(3.45rem, 1.9rem + 7.7vw, 7.478rem); /* @kind spacing */
+
+  /* ---------- Weights ---------- */
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-heavy:    800;
+
+  /* ---------- Line heights (unitless) ---------- */
+  --leading-none:    1;
+  --leading-tight:   1.1;   /* large display headings */
+  --leading-snug:    1.25;  /* sub-headings           */
+  --leading-normal:  1.5;   /* body — spec default    */
+  --leading-relaxed: 1.7;   /* long-form reading      */
+
+  /* ---------- Letter spacing ---------- */
+  --tracking-tighter: -0.04em; /* big display */
+  --tracking-tight:   -0.02em; /* headings    */
+  --tracking-normal:  0em;
+  --tracking-wide:    0.02em;
+  --tracking-caps:    0.08em;  /* uppercase eyebrows */
+
+  /* ---------- Paragraph measure ---------- */
+  --measure: 68ch; /* @kind other */
+}

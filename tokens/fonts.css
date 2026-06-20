@@ -1,0 +1,12 @@
+/* ============================================================
+   FONTS
+   Webfonts are loaded from Google Fonts (hosted).
+   Geist      → UI / display (a clean, neutral modern grotesque)
+   Geist Mono → code, data, technical eyebrows
+   NOTE (substitution): the brand has no proprietary typeface yet,
+   so Geist / Geist Mono are used as the house faces. Swap the
+   @import below for self-hosted @font-face rules when licensed
+   binaries are available.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap');

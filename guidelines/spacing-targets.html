@@ -1,0 +1,22 @@
+<!-- @dsCard group="Spacing" viewport="700x170" name="Ergonomics — target sizes (WCAG 2.2)" subtitle="24px minimum · 44px comfortable · 8px gap" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body{margin:0;padding:24px;background:var(--surface-base);font-family:var(--font-sans);color:var(--text-body)}
+  .row{display:flex;align-items:center;gap:32px}
+  .item{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .t{background:var(--brand);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-mono);font-size:11px}
+  .min{width:24px;height:24px}
+  .comf{width:44px;height:44px}
+  .lbl{font-size:13px;color:var(--text-muted)}
+  .pair{display:flex;gap:8px}
+  .sq{width:24px;height:24px;border:1px dashed var(--border-strong);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text-muted)}
+</style></head>
+<body>
+<div class="row">
+  <div class="item"><div class="t min">24</div><span class="lbl">Minimum (2.5.8)</span></div>
+  <div class="item"><div class="t comf">44</div><span class="lbl">Comfortable</span></div>
+  <div class="item"><div class="pair"><div class="sq">◦</div><div class="sq">◦</div></div><span class="lbl">16px icons · 8px gap</span></div>
+</div>
+</body></html>

@@ -1,0 +1,106 @@
+/* ============================================================
+   COMPONENT TOKENS  (Tier 3)
+   Narrow, component-scoped aliases that point at semantic
+   tokens. Components read ONLY these — never primitives — so a
+   single re-point re-themes a whole component family.
+   ============================================================ */
+
+:root {
+  /* ---------- Button ---------- */
+  /* Balanced size: 16px horizontal / 10px vertical padding, 10px gap */
+  --button-padding-x:     var(--space-4);  /* 16px */
+  --button-padding-y:     10px;
+  --button-gap:           10px;            /* icon ↔ label */
+  --button-radius:        var(--radius-md);
+  --button-font-size:     var(--text-sm);
+  --button-font-weight:   var(--weight-semibold);
+  --button-min-height:    var(--target-comfortable); /* 44px */
+
+  /* Large CTA: 32px horizontal / 24px vertical padding, 12px gap */
+  --button-cta-padding-x: var(--space-8);  /* 32px */
+  --button-cta-padding-y: var(--space-6);  /* 24px */
+  --button-cta-gap:       12px;
+  --button-cta-font-size: var(--text-lg);
+
+  /* Small: still ≥ 24px target via min-height */
+  --button-sm-padding-x:  var(--space-3);  /* 12px */
+  --button-sm-padding-y:  var(--space-2);  /* 8px  */
+  --button-sm-min-height: var(--target-min); /* 24px floor */
+
+  /* Primary intent colors */
+  --button-primary-bg:         var(--brand);
+  --button-primary-bg-hover:   var(--brand-hover);
+  --button-primary-bg-pressed: var(--brand-pressed);
+  --button-primary-fg:         var(--text-on-brand);
+
+  /* Secondary (outline) */
+  --button-secondary-bg:       var(--surface-base);
+  --button-secondary-bg-hover: var(--surface-card);
+  --button-secondary-fg:       var(--text-body);
+  --button-secondary-border:   var(--border-default);
+
+  /* Ghost */
+  --button-ghost-fg:           var(--text-body);
+  --button-ghost-bg-hover:     var(--surface-card);
+
+  /* Danger */
+  --button-danger-bg:          var(--danger);
+  --button-danger-bg-hover:    var(--danger-hover);
+  --button-danger-bg-pressed:  var(--danger-pressed);
+  --button-danger-fg:          var(--neutral-0);
+
+  --button-disabled-opacity:   0.45; /* @kind other */
+  --button-transition:         var(--duration-base) var(--ease-standard);
+
+  /* ---------- Input / Select / Textarea ---------- */
+  --input-height:        var(--control-height-md); /* 40px */
+  --input-padding-x:     var(--space-3);
+  --input-radius:        var(--radius-md);
+  --input-bg:            var(--surface-base);
+  --input-bg-disabled:   var(--surface-card);
+  --input-border:        var(--border-default);
+  --input-border-hover:  var(--border-strong);
+  --input-border-focus:  var(--border-focus);
+  --input-fg:            var(--text-body);
+  --input-placeholder:   var(--text-muted);
+  --input-font-size:     var(--text-base);
+  --input-invalid-border:var(--danger);
+
+  /* ---------- Card ---------- */
+  --card-bg:        var(--surface-base);
+  --card-border:    var(--border-subtle);
+  --card-radius:    var(--radius-lg);
+  --card-padding:   var(--space-6);
+  --card-shadow:    var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-md);
+
+  /* ---------- Badge / Tag ---------- */
+  --badge-padding-x:  var(--space-2);
+  --badge-padding-y:  var(--space-0-5);
+  --badge-radius:     var(--radius-full);
+  --badge-font-size:  var(--text-xs);
+  --badge-font-weight:var(--weight-semibold);
+
+  /* ---------- Tooltip ---------- */
+  --tooltip-bg:       var(--surface-inverse);
+  --tooltip-fg:       var(--surface-base);
+  --tooltip-radius:   var(--radius-sm);
+  --tooltip-font-size:var(--text-xs);
+
+  /* ---------- Dialog / Modal ---------- */
+  --dialog-bg:       var(--surface-base);
+  --dialog-radius:   var(--radius-xl);
+  --dialog-shadow:   var(--shadow-2xl);
+  --dialog-padding:  var(--space-8);
+  --overlay-bg:      hsl(220 40% 11% / 0.45);
+
+  /* ---------- Switch / Checkbox / Radio ---------- */
+  --control-size:        20px;
+  --control-radius:      var(--radius-xs);
+  --control-bg:          var(--surface-base);
+  --control-border:      var(--border-strong);
+  --control-checked-bg:  var(--brand);
+  --control-checked-fg:  var(--neutral-0);
+  --switch-width:        40px;
+  --switch-height:       24px;
+}

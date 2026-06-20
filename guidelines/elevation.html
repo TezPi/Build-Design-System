@@ -1,0 +1,19 @@
+<!-- @dsCard group="Spacing" viewport="700x230" name="Elevation — layered shadows" subtitle="5 depths · 3–6 stacked layers @ ~6% opacity" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body{margin:0;padding:32px;background:var(--surface-page);font-family:var(--font-sans)}
+  .row{display:flex;gap:26px;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+  .item{display:flex;flex-direction:column;gap:12px;align-items:center}
+  .box{width:96px;height:64px;background:var(--surface-base);border-radius:var(--radius-lg)}
+  .k{font-family:var(--font-mono);font-size:11px;color:var(--text-muted)}
+</style></head>
+<body>
+<div class="row" id="r"></div>
+<script>
+  const t=['sm','md','lg','xl','2xl'];
+  document.getElementById('r').innerHTML=t.map(k=>
+    `<div class="item"><div class="box" style="box-shadow:var(--shadow-${k})"></div><span class="k">shadow-${k}</span></div>`).join('');
+</script>
+</body></html>

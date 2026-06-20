@@ -1,0 +1,91 @@
+/* ============================================================
+   ELEVATION & SHADOWS
+   Layered Shadows algorithm: every depth token stacks 3–6
+   overlapping shadow layers at very low opacity (~0.06–0.08)
+   to simulate a single realistic light source.
+   Single-layer box-shadows are prohibited.
+   Shadow hue is a desaturated blue-black (220° 40% 11%) so
+   surfaces read cool rather than muddy gray.
+   ============================================================ */
+
+:root {
+  --shadow-color: 220 40% 11%;
+
+  /* sm — resting cards, inputs (3 layers) */
+  --shadow-sm:
+    0 1px 1px  hsl(var(--shadow-color) / 0.06),
+    0 2px 2px  hsl(var(--shadow-color) / 0.06),
+    0 4px 4px  hsl(var(--shadow-color) / 0.06);
+
+  /* md — raised cards, dropdowns (4 layers) */
+  --shadow-md:
+    0 1px 2px  hsl(var(--shadow-color) / 0.06),
+    0 2px 4px  hsl(var(--shadow-color) / 0.06),
+    0 5px 8px  hsl(var(--shadow-color) / 0.06),
+    0 10px 16px hsl(var(--shadow-color) / 0.06);
+
+  /* lg — popovers, menus (5 layers) */
+  --shadow-lg:
+    0 1px 2px   hsl(var(--shadow-color) / 0.055),
+    0 2px 4px   hsl(var(--shadow-color) / 0.055),
+    0 5px 10px  hsl(var(--shadow-color) / 0.055),
+    0 10px 20px hsl(var(--shadow-color) / 0.055),
+    0 20px 32px hsl(var(--shadow-color) / 0.055);
+
+  /* xl — overlays, drawers (6 layers) */
+  --shadow-xl:
+    0 1px 2px   hsl(var(--shadow-color) / 0.05),
+    0 3px 6px   hsl(var(--shadow-color) / 0.05),
+    0 6px 12px  hsl(var(--shadow-color) / 0.05),
+    0 12px 24px hsl(var(--shadow-color) / 0.05),
+    0 24px 40px hsl(var(--shadow-color) / 0.05),
+    0 40px 64px hsl(var(--shadow-color) / 0.05);
+
+  /* 2xl — modals, command palette (6 layers, deepest) */
+  --shadow-2xl:
+    0 2px 4px    hsl(var(--shadow-color) / 0.05),
+    0 6px 10px   hsl(var(--shadow-color) / 0.05),
+    0 12px 20px  hsl(var(--shadow-color) / 0.05),
+    0 24px 40px  hsl(var(--shadow-color) / 0.05),
+    0 48px 72px  hsl(var(--shadow-color) / 0.05),
+    0 72px 112px hsl(var(--shadow-color) / 0.05);
+
+  /* focus ring — paired with shadows on inputs/buttons */
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ring) 40%, transparent);
+
+  /* inner well */
+  --shadow-inset: inset 0 1px 2px hsl(var(--shadow-color) / 0.08);
+}
+
+/* Dark theme — deepen the layers so elevation reads on dark surfaces */
+[data-theme="dark"] {
+  --shadow-color: 220 60% 2%;
+
+  --shadow-sm:
+    0 1px 1px  hsl(var(--shadow-color) / 0.30),
+    0 2px 2px  hsl(var(--shadow-color) / 0.26),
+    0 4px 4px  hsl(var(--shadow-color) / 0.22);
+  --shadow-md:
+    0 1px 2px  hsl(var(--shadow-color) / 0.30),
+    0 2px 4px  hsl(var(--shadow-color) / 0.26),
+    0 5px 8px  hsl(var(--shadow-color) / 0.24),
+    0 10px 16px hsl(var(--shadow-color) / 0.22);
+  --shadow-lg:
+    0 2px 4px   hsl(var(--shadow-color) / 0.30),
+    0 5px 10px  hsl(var(--shadow-color) / 0.26),
+    0 10px 20px hsl(var(--shadow-color) / 0.24),
+    0 20px 32px hsl(var(--shadow-color) / 0.22),
+    0 32px 48px hsl(var(--shadow-color) / 0.20);
+  --shadow-xl:
+    0 3px 6px   hsl(var(--shadow-color) / 0.32),
+    0 6px 12px  hsl(var(--shadow-color) / 0.28),
+    0 12px 24px hsl(var(--shadow-color) / 0.26),
+    0 24px 40px hsl(var(--shadow-color) / 0.24),
+    0 40px 64px hsl(var(--shadow-color) / 0.22);
+  --shadow-2xl:
+    0 6px 10px   hsl(var(--shadow-color) / 0.34),
+    0 12px 20px  hsl(var(--shadow-color) / 0.30),
+    0 24px 40px  hsl(var(--shadow-color) / 0.28),
+    0 48px 72px  hsl(var(--shadow-color) / 0.26),
+    0 72px 112px hsl(var(--shadow-color) / 0.24);
+}

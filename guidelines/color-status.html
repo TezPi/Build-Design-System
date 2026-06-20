@@ -1,0 +1,22 @@
+<!-- @dsCard group="Colors" viewport="700x190" name="Status — Danger / Warning / Success" subtitle="Three semantic ranges · scale 50–950" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body{margin:0;padding:20px;background:var(--surface-base);font-family:var(--font-sans)}
+  .group{margin-bottom:14px}
+  .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:0 0 6px}
+  .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+  .chip{height:34px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle)}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  const steps=[50,100,200,300,400,500,600,700,800,900,950];
+  const ranges=[['Danger','danger'],['Warning','warning'],['Success','success']];
+  document.getElementById('root').innerHTML=ranges.map(([name,key])=>
+    `<div class="group"><p class="lbl">${name}</p><div class="scale">`+
+    steps.map(n=>`<div class="chip" style="background:var(--${key}-${n})"></div>`).join('')+
+    `</div></div>`).join('');
+</script>
+</body></html>
